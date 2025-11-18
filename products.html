@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products - Bright Star Store Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Bright Star Store</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="products.html">Products</a>
+        </nav>
+    </header>
+
+    <section class="products">
+        <h2>Products</h2>
+        <div class="product-list">
+
+            <!-- Personal Computers -->
+            <div class="product pc">
+                <img src="images/pc1.jpg" alt="PC 1" width="185">
+                <h3>Personal Computer </h3>
+                <p>Specs: Intel i5, 8GB RAM, 512GB SSD</p>
+                <p>Price: $500</p>
+                <input type="checkbox" class="product-checkbox" data-price="500"> Add to Cart
+            </div>
+
+            <!-- Smart Phones -->
+            <div class="product phone">
+                <img src="images/phone1.jpg" alt="Phone 1"width="150">
+                <h3>Smart Phone </h3>
+                <p>Specs: Android 12, 256GB Storage</p>
+                <p>Price: $300</p>
+                <input type="checkbox" class="product-checkbox" data-price="300"> Add to Cart
+            </div>
+
+            <!-- Hardware Accessories -->
+            <div class="product hardware">
+                <img src="images/keyboard.jpg" alt="Keyboard"width="200">
+                <h3>Keyboard</h3>
+                <p>Specs: Mechanical, RGB</p>
+                <p>Price: $50</p>
+                <input type="checkbox" class="product-checkbox" data-price="50"> Add to Cart
+            </div>
+
+            <!-- Application Software -->
+            <div class="product app">
+                <img src="images/antivirus pro.jpg" alt="Antivirus Software"width="185">
+                <h3>Antivirus Pro</h3>
+                <p>Specs: Protects against viruses and malware</p>
+                <p>Price: $40</p>
+                <input type="checkbox" class="product-checkbox" data-price="40"> Add to Cart
+            </div>
+            <div class="product app">
+                <img src="images/editor X.jpg" alt="Photo Editing Software"width="180">
+                <h3>Photo Editor X</h3>
+                <p>Specs: Advanced photo editing features</p>
+                <p>Price: $60</p>
+                <input type="checkbox" class="product-checkbox" data-price="60"> Add to Cart
+            </div>
+
+            <!-- System Software -->
+            <div class="product system">
+                <img src="images/system1.jpg" alt="Operating System"width="180">
+                <h3>Microsoft Windows 11</h3>
+                <p>Specs: Windows 11 offers a modern, user-friendly design, faster performance, and enhanced security. It supports easy window organization and provides a better experience for running programs and games.</p>
+                <p>Price: $120</p>
+                <input type="checkbox" class="product-checkbox" data-price="120"> Add to Cart
+            </div>
+            <div class="product system">
+                <img src="images/system2.jpg" alt="Backup Utility"width="200">
+                <h3>Android 14</h3>
+                <p>Specs: It supports Ultra HDR for images, allowing for more vibrant colors, strong contrast, and realistic results.
+
+More enterprise control: Enhanced device management support, with additional security controls such as 2G network connectivity control for managed devices.</p>
+                <p>Price: $30</p>
+                <input type="checkbox" class="product-checkbox" data-price="30"> Add to Cart
+            </div>
+
+        </div>
+
+        <h3>Total Price: $<span id="total">0</span></h3>
+    </section>
+
+    <script>
+        
+        const checkboxes = document.querySelectorAll('.product-checkbox');
+        const totalSpan = document.getElementById('total');
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                let total = 0;
+                checkboxes.forEach(c => {
+                    if(c.checked) total += parseFloat(c.dataset.price);
+                });
+                totalSpan.textContent = total;
+            });
+        });
+
+   
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category');
+
+        const products = document.querySelectorAll('.product');
+        products.forEach(p => p.style.display = 'none'); 
+
+        if(category){
+            products.forEach(p => {
+                if(p.classList.contains(category)){
+                    p.style.display = 'block';
+                }
+            });
+        } else {
+            products.forEach(p => p.style.display = 'block'); 
+        }
+    </script>
+
+    <footer>
+        <p>&copy; 2025 Bright Star Store</p>
+    </footer>
+</body>
+</html>
